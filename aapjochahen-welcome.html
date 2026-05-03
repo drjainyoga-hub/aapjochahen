@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आप जो चाहें ऐसे पाएं</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Serif+Devanagari:wght@300;400;600;700;900&family=Noto+Sans+Devanagari:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron-deep: #B5451B;
+    --saffron-mid: #D4621A;
+    --saffron-bright: #F07820;
+    --saffron-light: #F5A623;
+    --gold-bright: #E8B84B;
+    --gold-pale: #F5D78E;
+    --gold-glow: #FFF0C0;
+    --cream: #FDF6E3;
+    --cream-dark: #F5EDD0;
+    --brown-deep: #3A1A08;
+    --brown-mid: #5C2D0E;
+    --brown-light: #8B4513;
+    --white-warm: #FFFDF7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--brown-deep);
+    font-family: 'Noto Serif Devanagari', serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 4rem 2rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(240,120,32,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(181,69,27,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 60%, rgba(232,184,75,0.10) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  /* decorative mandala ring */
+  .mandala-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(700px, 90vw);
+    height: min(700px, 90vw);
+    border-radius: 50%;
+    border: 1px solid rgba(212,98,26,0.12);
+    animation: spin-slow 60s linear infinite;
+    pointer-events: none;
+  }
+  .mandala-ring::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px dashed rgba(232,184,75,0.20);
+    animation: spin-slow 40s linear infinite reverse;
+  }
+  .mandala-ring::after {
+    content: '';
+    position: absolute;
+    inset: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(181,69,27,0.08);
+  }
+
+  @keyframes spin-slow {
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+
+  /* OM symbol */
+  .om-symbol {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--saffron-mid);
+    opacity: 0.35;
+    margin-bottom: 1.5rem;
+    animation: fade-in 2s ease forwards;
+    text-shadow: 0 0 40px rgba(240,120,32,0.4);
+  }
+
+  .hero-domain {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: clamp(0.75rem, 1.8vw, 1rem);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--saffron-mid);
+    opacity: 0;
+    margin-bottom: 1.5rem;
+    animation: rise-in 1.2s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--brown-deep);
+    opacity: 0;
+    animation: rise-in 1.4s ease 0.5s forwards;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title .accent {
+    background: linear-gradient(135deg, var(--saffron-deep), var(--gold-bright), var(--saffron-mid));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  .divider-flame {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0;
+    opacity: 0;
+    animation: rise-in 1.2s ease 0.9s forwards;
+  }
+  .divider-flame .line {
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+  }
+  .divider-flame .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--saffron-mid);
+    box-shadow: 0 0 10px var(--saffron-bright);
+  }
+
+  .hero-tagline {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(1.3rem, 3.5vw, 2.1rem);
+    font-style: italic;
+    color: var(--saffron-deep);
+    text-align: center;
+    max-width: 700px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: rise-in 1.4s ease 1.1s forwards;
+    position: relative;
+  }
+
+  .hero-tagline::before, .hero-tagline::after {
+    content: '"';
+    font-size: 3em;
+    line-height: 0;
+    vertical-align: -0.4em;
+    color: var(--gold-bright);
+    opacity: 0.4;
+    font-style: normal;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: rise-in 1s ease 2s forwards;
+  }
+  .scroll-cue span {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--brown-light);
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 1.5px solid var(--saffron-mid);
+    border-bottom: 1.5px solid var(--saffron-mid);
+    transform: rotate(45deg);
+    animation: bounce 2s ease infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(5px); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 6vw, 5rem);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--saffron-mid);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold-bright);
+    opacity: 0.5;
+  }
+
+  .section-heading {
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    font-weight: 700;
+    color: var(--brown-deep);
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── RUCHI SECTION ── */
+  .ruchi-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .ruchi-section { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .ruchi-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ruchi-orb {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%,
+      var(--gold-pale) 0%,
+      var(--saffron-light) 30%,
+      var(--saffron-mid) 65%,
+      var(--saffron-deep) 100%);
+    box-shadow:
+      0 0 60px rgba(240,120,32,0.25),
+      0 0 120px rgba(181,69,27,0.15),
+      inset 0 0 40px rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse-glow 4s ease-in-out infinite;
+    position: relative;
+  }
+
+  .ruchi-orb::before {
+    content: '';
+    position: absolute;
+    inset: -15px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,184,75,0.3);
+    animation: spin-slow 20s linear infinite;
+  }
+  .ruchi-orb::after {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    border: 1px dashed rgba(240,120,32,0.15);
+    animation: spin-slow 30s linear infinite reverse;
+  }
+
+  .ruchi-orb-text {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 2.2rem;
+    color: var(--white-warm);
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(58,26,8,0.3);
+    z-index: 1;
+    line-height: 1.4;
+  }
+
+  @keyframes pulse-glow {
+    0%,100% { box-shadow: 0 0 60px rgba(240,120,32,0.25), 0 0 120px rgba(181,69,27,0.15); }
+    50% { box-shadow: 0 0 80px rgba(240,120,32,0.40), 0 0 160px rgba(181,69,27,0.25); }
+  }
+
+  .ruchi-content p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 2;
+    color: var(--brown-mid);
+    margin-bottom: 1.2rem;
+  }
+
+  .ruchi-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding: 1.2rem 1.5rem;
+    background: linear-gradient(135deg, rgba(240,120,32,0.07), rgba(232,184,75,0.07));
+    border-left: 3px solid var(--gold-bright);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .ruchi-chain .step {
+    font-weight: 600;
+    color: var(--saffron-deep);
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .ruchi-chain .arrow {
+    color: var(--gold-bright);
+    font-size: 1.2rem;
+  }
+
+  /* ── THREE STEPS ── */
+  .steps-bg {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 50%, rgba(181,69,27,0.06) 0%, transparent 70%),
+      var(--cream-dark);
+    border-radius: 24px;
+    padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+    margin: 0 clamp(1rem, 3vw, 3rem);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  @media (max-width: 768px) {
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    left: 16%;
+    right: 16%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    opacity: 0.4;
+  }
+  @media (max-width: 768px) {
+    .steps-grid::before { display: none; }
+  }
+
+  .step-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+    background: rgba(253,246,227,0.7);
+    border: 1px solid rgba(232,184,75,0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+
+  .step-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(181,69,27,0.12);
+  }
+
+  .step-number {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron-mid), var(--gold-bright));
+    color: var(--white-warm);
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    box-shadow: 0 4px 15px rgba(212,98,26,0.3);
+  }
+
+  .step-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--saffron-deep);
+    margin-bottom: 0.8rem;
+  }
+
+  .step-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--brown-mid);
+  }
+
+  /* ── VIVEK SECTION ── */
+  .vivek-section {
+    text-align: center;
+    padding-top: 2rem;
+  }
+
+  .vivek-quote-block {
+    position: relative;
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 3rem 3rem;
+    background:
+      linear-gradient(135deg, rgba(240,120,32,0.08) 0%, rgba(232,184,75,0.06) 100%);
+    border: 1px solid rgba(232,184,75,0.3);
+    border-radius: 20px;
+  }
+
+  .vivek-quote-block::before {
+    content: '॥';
+    position: absolute;
+    top: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5rem;
+    color: var(--gold-bright);
+    background: var(--cream);
+    padding: 0 1rem;
+    line-height: 1;
+  }
+
+  .vivek-quote-block p {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    line-height: 2;
+    color: var(--brown-deep);
+    font-style: italic;
+  }
+
+  .vivek-quote-block p strong {
+    color: var(--saffron-deep);
+    font-style: normal;
+  }
+
+  .vivek-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+    text-align: left;
+  }
+  @media (max-width: 768px) {
+    .vivek-two-col { grid-template-columns: 1fr; }
+  }
+
+  .vivek-card {
+    padding: 2rem;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vivek-card.wrong {
+    background: rgba(181,69,27,0.06);
+    border: 1px solid rgba(181,69,27,0.2);
+  }
+  .vivek-card.right {
+    background: rgba(232,184,75,0.08);
+    border: 1px solid rgba(232,184,75,0.3);
+  }
+
+  .vivek-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .vivek-card.wrong .vivek-card-title { color: var(--saffron-deep); }
+  .vivek-card.right .vivek-card-title { color: var(--brown-mid); }
+
+  .vivek-card p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--brown-mid);
+  }
+
+  /* ── SWATANTRATA SECTION ── */
+  .swatantrata-full {
+    text-align: center;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+    background: linear-gradient(180deg,
+      var(--cream) 0%,
+      rgba(240,120,32,0.06) 40%,
+      var(--cream) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swatantrata-full::before {
+    content: 'स्वतंत्रता';
+    position: absolute;
+    font-size: clamp(6rem, 18vw, 14rem);
+    font-weight: 900;
+    color: rgba(212,98,26,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+
+  .swatantrata-content {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .swatantrata-content p {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    line-height: 2.1;
+    color: var(--brown-mid);
+    margin-bottom: 1.5rem;
+  }
+
+  .highlight-box {
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, var(--saffron-deep), var(--saffron-mid));
+    border-radius: 12px;
+    margin: 2rem 0;
+    box-shadow: 0 10px 40px rgba(181,69,27,0.2);
+  }
+
+  .highlight-box p {
+    color: var(--gold-pale) !important;
+    font-weight: 600;
+    font-size: clamp(1rem, 2vw, 1.2rem) !important;
+    margin: 0 !important;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: clamp(4rem, 7vw, 6rem) 2rem;
+    background: var(--cream-dark);
+  }
+
+  .cta-box {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-box p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--brown-mid);
+    line-height: 1.9;
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--saffron-deep), var(--saffron-mid));
+    color: var(--gold-pale);
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    box-shadow: 0 8px 30px rgba(181,69,27,0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(181,69,27,0.35);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid rgba(232,184,75,0.2);
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.8rem;
+    color: var(--brown-light);
+    letter-spacing: 0.05em;
+  }
+  footer .site-name {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 1rem;
+    color: var(--saffron-mid);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 0.35; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── DECORATIVE SEPARATOR ── */
+  .sep {
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 1.2rem;
+    color: var(--gold-bright);
+    opacity: 0.5;
+    letter-spacing: 0.5em;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="mandala-ring"></div>
+  <div class="om-symbol">ॐ</div>
+  <div class="hero-domain">aapjochahen.com</div>
+  <h1 class="hero-title">
+    आप जो चाहें
+    <span class="accent">ऐसे पाएं</span>
+  </h1>
+  <div class="divider-flame">
+    <div class="line"></div>
+    <div class="dot"></div>
+    <div class="line"></div>
+  </div>
+  <p class="hero-tagline">
+    रुचि होगी तो पात्रता अपने आप आती है।
+  </p>
+  <div class="scroll-cue">
+    <span>और जानिए</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- RUCHI SECTION -->
+<section>
+  <div class="ruchi-section">
+    <div class="ruchi-visual reveal">
+      <div class="ruchi-orb">
+        <div class="ruchi-orb-text">रुचि<br>= ऊर्जा</div>
+      </div>
+    </div>
+    <div class="ruchi-content reveal">
+      <div class="section-label">मूल सिद्धांत</div>
+      <h2 class="section-heading">रुचि क्या है?</h2>
+      <p>
+        रुचि कोई शौक नहीं है — वह आपकी आत्मा की आवाज़ है।
+        जब कोई काम करते समय समय का पता न चले, थकान न लगे,
+        बल्कि ऊर्जा बढ़ती जाए — वही आपकी सच्ची रुचि है।
+      </p>
+      <p>
+        और जहाँ सच्ची रुचि होती है, वहाँ चेतना स्वतः केंद्रित हो जाती है।
+        केंद्रित चेतना कर्म को जन्म देती है।
+        और ईमानदार कर्म का फल — पात्रता है।
+      </p>
+      <div class="ruchi-chain">
+        <span class="step">रुचि</span>
+        <span class="arrow">→</span>
+        <span class="step">ईमानदार कर्म</span>
+        <span class="arrow">→</span>
+        <span class="step">पात्रता</span>
+        <span class="arrow">→</span>
+        <span class="step">प्राप्ति</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep">· · ·</div>
+
+<!-- THREE STEPS -->
+<div class="steps-bg reveal">
+  <section style="padding: 0; max-width: 100%;">
+    <div class="section-label">तीन सोपान</div>
+    <h2 class="section-heading">रुचि से प्राप्ति तक का मार्ग</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">१</div>
+        <div class="step-title">पहचानिए</div>
+        <p class="step-desc">
+          ईमानदारी से स्वयं से पूछिए —<br>
+          मुझे वास्तव में क्या चाहिए?<br>
+          समाज की नहीं, अपनी आत्मा की सुनिए।
+        </p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">२</div>
+        <div class="step-title">परखिए</div>
+        <p class="step-desc">
+          क्या यह रुचि किसी को हानि पहुँचाती है?<br>
+          अगर नहीं — तो यह सत्य है।<br>
+          विवेक की कसौटी पर कसिए।
+        </p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">३</div>
+        <div class="step-title">निभाइए</div>
+        <p class="step-desc">
+          फिर डरिए मत।<br>
+          लोक-लाज छोड़िए।<br>
+          अपनी रुचि के प्रति पूर्ण समर्पण ही पात्रता है।
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="sep">· · ·</div>
+
+<!-- VIVEK SECTION -->
+<section>
+  <div class="vivek-section">
+    <div class="section-label reveal">विवेक का द्वार</div>
+    <h2 class="section-heading reveal">गलत और सच्ची रुचि में अंतर</h2>
+
+    <div class="vivek-quote-block reveal">
+      <p>
+        अगर <strong>गलत है</strong> — तो उसे करिए मत।<br>
+        अगर आपको लगता है <strong>सच है</strong> — तो डरिए मत।
+      </p>
+    </div>
+
+    <div class="vivek-two-col">
+      <div class="vivek-card wrong reveal">
+        <div class="vivek-card-title">⚠ जब रुचि भ्रामक हो</div>
+        <p>
+          कभी-कभी हम किसी वस्तु या व्यक्ति को चाहते हैं
+          क्योंकि समाज ने उसे "श्रेष्ठ" बताया है —
+          न कि इसलिए कि वह हमारी आत्मा की माँग है।
+          ऐसी रुचि बाहर से थोपी हुई होती है।
+          इसे करने से असंतोष बढ़ता है, घटता नहीं।
+        </p>
+      </div>
+      <div class="vivek-card right reveal">
+        <div class="vivek-card-title">✦ जब रुचि प्रामाणिक हो</div>
+        <p>
+          जब रुचि आत्मा की गहराई से उठती है —
+          तब उसमें किसी को हानि नहीं पहुँचाने का स्वभाव होता है।
+          वह आनंद देती है, भार नहीं।
+          ऐसी रुचि को पूरा करना
+          धर्म है, अधर्म नहीं।
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWATANTRATA SECTION -->
+<div class="swatantrata-full">
+  <div class="swatantrata-content">
+    <div class="section-label reveal" style="justify-content: center;">स्वतंत्रता</div>
+    <h2 class="section-heading reveal">"लोग क्या कहेंगे" —<br>यह सबसे बड़ी जेल है</h2>
+
+    <div class="reveal">
+      <p>
+        जब आप अपनी रुचि को दूसरों की नज़रों से छुपाते हैं,
+        तो आप झूठ जीने लगते हैं।
+        और झूठा जीवन — चाहे कितना भी सुविधाजनक हो —
+        भीतर से खोखला होता है।
+      </p>
+    </div>
+
+    <div class="highlight-box reveal">
+      <p>लोग क्या कहेंगे<br>
+      — इसकी चिंता करेंगे,<br>
+      तो स्वतंत्रता से जी नहीं सकेंगे।</p>
+    </div>
+
+    <div class="reveal">
+      <p>
+        स्वतंत्रता कोई परिस्थिति नहीं है।
+        यह एक निर्णय है —
+        अपनी रुचि को ईमानदारी से स्वीकार करने का।
+      </p>
+      <p>
+        और जब आप यह निर्णय लेते हैं,
+        तो ब्रह्मांड की सारी ऊर्जा
+        आपकी रुचि को पूरा करने में जुट जाती है।
+        क्योंकि ईमानदार इच्छा में
+        अपार शक्ति होती है।
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-box">
+    <div class="section-label reveal" style="justify-content: center;">अगला कदम</div>
+    <h2 class="section-heading reveal">आज ही शुरू करें</h2>
+    <p class="reveal">
+      एक काम करें — आज, अभी।<br>
+      एकांत में बैठकर ईमानदारी से
+      अपनी एक सच्ची रुचि को स्वीकार करें।<br>
+      लिखें। महसूस करें।<br>
+      यही पहला कदम है
+      उस जीवन की ओर — जो आप वास्तव में जीना चाहते हैं।
+    </p>
+    <button class="cta-button reveal" onclick="alert('🙏 आपका स्वागत है — यह यात्रा भीतर से शुरू होती है।')">
+      अपनी रुचि पहचानिए →
+    </button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="site-name">आप जो चाहें ऐसे पाएं</div>
+  <div>aapjochahen.com &nbsp;·&nbsp; स्वतंत्र जीवन की ओर</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
